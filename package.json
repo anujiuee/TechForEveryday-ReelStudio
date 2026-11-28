@@ -1,0 +1,17 @@
+{
+  "name": "techforeveryday-reelstudio",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "remotion": "4.0.545",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "typescript": "5.9.3",
+    "@types/react": "19.1.16",
+    "@types/react-dom": "19.1.9",
+    "@remotion/bundler": "4.0.545",
+    "@babel/parser": "^7.28.0"
+  }
+}

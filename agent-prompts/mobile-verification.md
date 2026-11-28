@@ -1,0 +1,53 @@
+# Mobile verification protocol
+
+Apply this protocol before, during, and after generation, then to each available Instagram/YouTube processed render. The Editor checks scenes, Final QA independently checks the pilot/master, and Head collects platform evidence. One shared 1080×1920 master remains the deliverable. Mobile verification itself needs no additional specialist agent or messaging-app integration; Story & Art Director owns the separate creative-treatment stage.
+
+## 1. Before generation: layout preflight
+
+Lock exact wording, font availability/glyph coverage, source image fit, meaningful label/relationship placement, selected visual treatment, subtitle allocation, full-playback safe rectangle, and preview-safe cores before expensive media work. Safe bounds constrain every selected composition without requiring the same heading/card/caption arrangement. The ordinary preview-safe core is x=108..900, y=420..1440 on the 1080×1920 master. Use the tighter cover/profile-grid core x=180..900, y=420..1440 for every essential word, number, qualifier, CTA and meaning-bearing focal element in the selected cover, opening and every cover-eligible frame. Prefer keeping essential text in at least the ordinary core throughout the Reel so an automatic platform frame cannot expose clipped wording. The tighter core is a fallback guard derived from an observed Instagram profile-grid failure; it does not replace checking the actual grid position. Check actual text/background contrast and make technical states understandable without color alone. Plan for the opening, densest diagram, longest label/subtitle, required caveat, and ending. Essential images/diagrams must fit in full; add a background/padding rather than cropping the source. Split the idea across scenes if it cannot fit readably; do not keep shrinking type.
+
+Record each scene/text state in `on_screen_text.json`: scene/state ID, intended wording, time range, font/size, rendered or planned bounds, claim IDs, subtitle location, and motion envelope. Distinguish planned bounds from measured bounds. The configured safe rectangle is an internal starting layout, not a universal app specification. Recheck current UI areas.
+
+Write `evidence/mobile_preflight.md` with checks, version, outcome, and unresolved issues. A planned screenshot alone does not pass the pilot.
+
+## 2. Before full production: actual pilot render
+
+Render a short pilot containing the opening/first hook, a sample of the densest diagram, and the longest subtitle or text state, using final typography, proportions, and export settings. Include available narration/internal audition where useful; label temporary art/audio or a silent visual pilot. No user voice approval is required. Inspect the selected cover separately at phone/grid size alongside recent available covers; the concept must have a readable focal subject and a visibly distinct composition, unless intentional series reuse is recorded. Save `evidence/pilot.mp4` and frame evidence.
+
+Inspect native frames plus proportional 360×640 and approximately 390×693 video previews. Generate centered 4:5, 3:4 and 1:1 crops from the final geometry, plus a 390×844 tall viewport proof. These are representative simulations, not a claim about how every app displays the video. The centered 1:1 proof is a hard local gate for essential text because Instagram post/feed surfaces can expose that crop. Verify all meaningful text and source content remain visible/readable under the intended normal-playback overlay mask. Record whether the mask came from actual app UI or is an assumption.
+
+Final QA records `PILOT_PASS`, `REVISE`, or `UNVERIFIED` with evidence before all final timeline work. Pilot acceptance is an internal readability decision, not a user voice-approval request. Generate full narration autonomously and check its full transcript/technical properties; record any unsupported direct-listening assessment separately. Correct overflow, clutter, garbled glyphs, observed audio defects or an unintentional template clone at this stage. Creative variety never reduces required reading time or text/diagram checks. A generic phone mockup is not evidence of actual phone playback.
+
+## 3. During generation/rendering: scene integrity gate
+
+For each scene and every text/diagram state, compare words/numbers with canonical text. Inspect true rendered glyph/diagram bounds including strokes/shadows, multi-line wrapping, subtitles, and animation extrema/entrances/exits. Check the complete intended source image/diagram, not just its text container. All essential content must stay within safe bounds without overlaps or clipping. Account for subtitles and interface areas together.
+
+When renderer measurements are available, scan every actual aligned frame for intersections between actual subtitle glyph bounds and other label/headline glyphs, and between every pair of other essential text labels. Containment inside the safe rectangle alone is insufficient: two valid boxes can overlap. Save collision results and close-gap warnings, repair failed scenes, then inspect the final decoded output. Verify glyph coverage in the exact font face, especially arrows and technical symbols; replace an unsupported character with clear words or a deliberately drawn symbol.
+
+Use renderer measurements/overflow checks where supported. If unavailable, perform and record visual inspection; never report an automated check that did not run. OCR can assist but does not replace visual checks of technical labels, numbers, arrows, and punctuation. Repair only affected scenes before assembly; repeated failures require a simpler layout, not smaller unreadable type.
+
+Write `evidence/layout_checks.json` entries with scene/state/time, expected text, actual check method, bounds/result, frame path, revision, defect owner, and recheck outcome. Produce phone preview/contact-sheet evidence for each distinct text state. Verify animation extrema through renderer bounds or appropriate frame inspection.
+
+## 4. After complete export: freeze and review the master
+
+Follow FAST-WORKFLOW.md when using independent FreeLLM media review. Bind the exact master hash, proxy hash and resizing/audio transformations to the review. Verify that the model actually received the video/audio rather than assuming an attachment was preserved. Model audiovisual review, ASR, human listening and physical-phone observation must be recorded separately. Give reviewers actual already-cropped cover proofs, and verify claimed clipping/contrast against measured geometry/pixels; do not infer a second crop on a square proof.
+
+Review the entire exported file at normal speed, including listening when supported. Inspect every text/subtitle/diagram state and transition at native and phone size. Check the start, payoff, ending, and densest frames; samples alone do not replace full playback. Check exact wording, readability, audio, actual duration/dimensions/codec, image fit, and cover stress-test crops. Record unsupported listening/playback separately; do not ask the user to approve the voice or invent a completed check.
+
+Bind `qa_report.md`, evidence, and the manifest to the approved revision and master SHA-256. A later edit invalidates dependent evidence and requires rechecks plus final full playback. Only this master may be uploaded to both services. Apply the greater-than-9/10 final rubric and all hard gates; early stage passes are not a final score.
+
+## 5. After upload processing: inspect both platforms independently
+
+Head checks available draft previews before publishing and gathers evidence for Final QA. Treat the cover image, selected video timestamp, first autoplay frame and Instagram profile-grid position as separate assets. For each platform, record whether the composer uses `thumbnail.jpg`, a chosen timestamp, or an automatic frame. On Instagram, inspect both the main Reel cover preview and the separate profile-grid preview/adjustment when available; save screenshots and the exact crop/position for both before pressing Schedule or Share. The main composer preview alone is insufficient because the public grid can use a separately positioned crop. A local thumbnail file does not prove that the platform applied it. Do not schedule or publish if any character or essential relationship is clipped; if the grid control cannot be observed, mark it `UNVERIFIED` rather than passing it.
+
+After authorized publication, verify processed playback on each platform, normal player controls, and observed cover/feed/profile/channel surfaces. Inspect dedicated full-screen playback and public grid/post/feed previews separately; one cannot pass the other. Wait for available processing completion. Compare exact words and representative frames against the approved master, especially edges, subtitles, dense diagrams, and transitions.
+
+Use actual phone/app access when available. Otherwise record the exact device/browser viewport and mark physical-phone validation `UNVERIFIED`; desktop emulation alone is never called a real-device test. Record app surface, viewport/device, observed controls, check time, post URL, master revision, processing state, evidence, and result separately in `evidence/instagram_review.md` and `evidence/youtube_review.md`.
+
+Classify a defect before fixing it: source typo/font, export blur, overlay collision, selected crop, incomplete processing, or lasting platform damage. Any visible loss of essential content is a blocking verification defect. Correct supported cover/copy settings or re-render the affected layout; follow existing publishing authorization and repair rules. Do not default to duplicate public posts or deletion.
+
+If processed playback cannot be seen before an authorized immediate publication, retain `UNVERIFIED` and require the encoded 1:1/3:4/4:5 crop proofs plus a verified composer cover before posting. Verify the public result immediately. Scheduling is stricter: no Schedule action without a visible cover-selection receipt. Missing evidence cannot become a pass. A healthy local export does not prove the platform version is correct.
+
+Novel palettes, original illustrations, UI demos and different compositions follow the same source-fit, actual-glyph, animation-extrema and processed-output checks. Bright color does not excuse low contrast; masks/overlays are checked on the actual observed surface.
+
+The practical requirement is complete readable content on the tested normal-playback surfaces. Platform interfaces, device ratios, user zoom, and opened comments/caption panels can vary; do not promise that every possible surface is incapable of covering content. Design conservatively, inspect actual evidence, fix observed defects, and state unverified checks plainly.

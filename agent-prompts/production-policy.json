@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "authority": "Current user brief overrides this policy. This file is the shared runtime authority; stage guides add task-specific inputs and procedures.",
+  "routing": {
+    "editorial_creative_review": "authorized FreeLLM free-provider profile",
+    "openai_role": "compact dispatch and optional final review",
+    "openai_production_fallback": false,
+    "paid_fallback": false,
+    "local_qwen_requires_user_selection": true,
+    "failure_rule": "Diagnose errors, respect quotas, try suitable authorized free alternatives across providers, retain attempt provenance; preserve unresolved blockers."
+  },
+  "voice": {
+    "provider": "ElevenLabs",
+    "exclusive": true,
+    "voice_name": "Configured voice",
+    "voice_id": "YOUR_ELEVENLABS_VOICE_ID",
+    "reuse_matching_audio": true,
+    "pre_voice_review_required": true
+  },
+  "story": {
+    "audience": "general tech-curious viewer unless the brief specifies otherwise",
+    "retention_checks": [
+      "general_viewer_relevance",
+      "opening_promise_and_first_shot",
+      "early_value",
+      "second_question_and_answer_or_justification",
+      "causal_example_and_visible_change",
+      "payoff_location",
+      "accessible_public_text",
+      "duration_reason"
+    ],
+    "evidence": {
+      "required_fields": [
+        "check",
+        "status",
+        "evidence"
+      ],
+      "evidence_fields": [
+        "file",
+        "quote",
+        "explanation"
+      ],
+      "allowed_files": [
+        "narration.txt",
+        "brief.json",
+        "packaging.json",
+        "script.md",
+        "storyboard.json",
+        "visual_direction.md",
+        "on_screen_text.json"
+      ],
+      "second_question_rule": "PASS may justify an alternative grounded in the script; do not invent a second hook."
+    }
+  },
+  "duration": {
+    "minimum_seconds": 30,
+    "maximum_seconds_exclusive": 90,
+    "preferred_ai_news_maximum_exclusive": 45,
+    "reason_required": true,
+    "legacy_short_policy": "explicit_user_short_under_45",
+    "brief_cap_fields": [
+      "max_duration_seconds",
+      "duration_cap_seconds"
+    ],
+    "rule": "Choose a justified target; around one minute is allowed when earned. No padding, rushing or deletion of needed explanation. Honor a tighter explicit brief cap."
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "essential_safe_area": {
+      "left": 108,
+      "right": 900,
+      "top": 420,
+      "bottom": 1440
+    },
+    "cover_safe_area": {
+      "left": 180,
+      "right": 900,
+      "top": 420,
+      "bottom": 1440
+    }
+  },
+  "quality": {
+    "overall_strictly_above": 9,
+    "category_minimum": 8.5,
+    "weights_percent": {
+      "factual_accuracy": 20,
+      "viewer_usefulness": 15,
+      "hook_and_payoff": 20,
+      "story_and_pacing": 15,
+      "voice_and_audio": 10,
+      "visual_and_mobile_readability": 15,
+      "packaging_alignment": 5
+    },
+    "no_hard_failure_waiver": true
+  },
+  "publication": {
+    "standing_authorization": null,
+    "transport": "reel-tools/publishing official APIs",
+    "old_reels": false,
+    "previews": false,
+    "per_reel_reapproval_required": true,
+    "preserve_duplicate_guards": true,
+    "human_listening_and_physical_phone": "unassessed unless actually observed"
+  },
+  "text_integrity": {
+    "canonical": "on_screen_text.json",
+    "detected": "evidence/detected_on_screen_text.json",
+    "comparison": "evidence/text-integrity.json",
+    "schema": "Object with scenes:[{id:string,texts:[exact nonempty strings]}], in storyboard scene order. Scene IDs match storyboard.json scenes[].id. Measured src/timeline.json supplies frame ranges. Captions are checked separately against narration. Never derive intended wording from rendered detections."
+  },
+  "delivery": {
+    "required_files": [
+      "brief.json",
+      "discovery.json",
+      "sources.md",
+      "script.md",
+      "narration.txt",
+      "narration.mp3",
+      "narration.voice.json",
+      "visual_direction.md",
+      "storyboard.json",
+      "packaging.json",
+      "on_screen_text.json",
+      "subtitles.srt",
+      "video_master.mp4",
+      "thumbnail.jpg",
+      "instagram_caption.txt",
+      "youtube_title_description.txt",
+      "retention_review.md",
+      "packaging_review.md",
+      "qa_report.md",
+      "timings.json",
+      "model-provenance.json",
+      "model-usage.json",
+      "production_manifest.json",
+      "editable-project.json",
+      "project.json",
+      "src/index.tsx",
+      "src/captions.json",
+      "src/timeline.json",
+      "evidence/dom-inspection.json",
+      "evidence/detected_on_screen_text.json",
+      "evidence/text-integrity.json"
+    ],
+    "production_required_files": [
+      "publish-request.json",
+      "release-qa.json",
+      "publication_receipt.json",
+      "platform_observation.json"
+    ],
+    "editable_source_rule": "Include every local TSX/JSON source, approved fonts/art and their provenance. Exclude node_modules, caches and credentials. Record source hashes and pinned runtime versions.",
+    "historical_compatibility": "Existing reels and archived snapshots are preserved; brief.md/storyboard.md/production_manifest.yaml remain historical formats. New deliveries use the canonical JSON files listed here."
+  },
+  "worker_context": {
+    "maximum_characters": 72000,
+    "optional_file_limit": 4000,
+    "guide_excerpt_limit": 1800,
+    "rule": "Required stage inputs are supplied in full with hashes. Never truncate canonical text, narration or required facts. Optional excerpt omissions are explicitly listed in the prompt and receipt. Missing or oversized critical context blocks the request."
+  },
+  "stages": {
+    "discovery": {
+      "required_files": [],
+      "guide": "agent-prompts/01-topic-scout.md",
+      "checks": [
+        "exact24h original event evidence",
+        "adequate diverse sources",
+        "three distinct eligible topics or recorded shortfall",
+        "no repeated published announcement"
+      ]
+    },
+    "research": {
+      "required_files": [
+        "brief.json"
+      ],
+      "guide": "agent-prompts/02-research-fact-checker.md",
+      "checks": [
+        "claim IDs and actual primary retrievals",
+        "distinguish documented, inferred and illustrative",
+        "availability and original timestamps"
+      ]
+    },
+    "art_direction": {
+      "required_files": [
+        "brief.json",
+        "sources.md"
+      ],
+      "guide": "agent-prompts/11-story-art-director.md",
+      "checks": [
+        "topic-specific focal subject and causal visual mechanism",
+        "compare genuinely different rough concepts",
+        "palette, typography, motion and image provenance"
+      ]
+    },
+    "script": {
+      "required_files": [
+        "brief.json",
+        "sources.md",
+        "visual_direction.md",
+        "packaging.json"
+      ],
+      "guide": "agent-prompts/04-hook-scriptwriter.md",
+      "checks": [
+        "all named story retention checks",
+        "concrete opening, early value, causal example and payoff",
+        "material qualifiers beside claims",
+        "natural speech and justified duration"
+      ]
+    },
+    "packaging": {
+      "required_files": [
+        "brief.json",
+        "sources.md"
+      ],
+      "guide": "agent-prompts/07-caption-packager.md",
+      "checks": [
+        "truthful accessible question",
+        "one delivered promise",
+        "no provider branding",
+        "provisional packaging before voice"
+      ]
+    },
+    "storyboard": {
+      "required_files": [
+        "brief.json",
+        "sources.md",
+        "narration.txt",
+        "visual_direction.md"
+      ],
+      "guide": "agent-prompts/08-video-editor.md",
+      "checks": [
+        "scene IDs in order",
+        "scene narration concatenates exactly to canonical words",
+        "meaningful narration-driven changes",
+        "exact planned labels and transition holds"
+      ]
+    },
+    "text_plan": {
+      "required_files": [
+        "brief.json",
+        "sources.md",
+        "narration.txt",
+        "storyboard.json",
+        "visual_direction.md"
+      ],
+      "guide": "agent-prompts/mobile-verification.md",
+      "checks": [
+        "canonical text schema from text_integrity",
+        "all essential labels, values and opening/cover words",
+        "preserve wording; no invented UI or measurements"
+      ]
+    },
+    "code": {
+      "required_files": [
+        "brief.json",
+        "sources.md",
+        "narration.txt",
+        "visual_direction.md",
+        "storyboard.json",
+        "on_screen_text.json",
+        "project.json",
+        "src/captions.json",
+        "src/timeline.json"
+      ],
+      "guide": "agent-prompts/animation-production.md",
+      "checks": [
+        "one bounded component or repair",
+        "reuse suitable existing components",
+        "real fonts and canonical text; label caption nodes data-caption",
+        "meaningful states inside safe areas",
+        "burn changing canonical captions; no brand headers/counters/dots"
+      ]
+    },
+    "rough_code": {
+      "required_files": [
+        "brief.json",
+        "sources.md",
+        "visual_direction.md",
+        "packaging.json"
+      ],
+      "guide": "agent-prompts/05-visual-thumbnail-designer.md",
+      "checks": [
+        "unpublished roughs only under roughs/",
+        "compare distinct concepts before lock",
+        "exact typography and current primary facts"
+      ]
+    },
+    "copy": {
+      "required_files": [
+        "brief.json",
+        "sources.md",
+        "narration.txt",
+        "packaging.json"
+      ],
+      "guide": "agent-prompts/07-caption-packager.md",
+      "checks": [
+        "same scope and delivered promise as narration",
+        "truthful qualifiers and source attribution",
+        "official API copy limits; no provider branding"
+      ]
+    },
+    "documentation": {
+      "required_files": [
+        "brief.json",
+        "sources.md",
+        "narration.txt",
+        "visual_direction.md",
+        "storyboard.json"
+      ],
+      "guide": "agent-prompts/workflow-contract.md",
+      "checks": [
+        "preserve canonical facts and words",
+        "include only actually performed work",
+        "delivery artifact completeness and input hashes"
+      ]
+    },
+    "brief": {
+      "required_files": [
+        "discovery.json"
+      ],
+      "guide": "agent-prompts/01-topic-scout.md",
+      "checks": [
+        "derive the selected story from actual discovery comparison",
+        "write one top-level brief with topic, primary_url, justified numeric duration and viewer payoff",
+        "do not wrap the brief in discovery fields or invent primary facts"
+      ]
+    }
+  },
+  "discovery": {
+    "window_hours": 24,
+    "candidate_shortlist": 3,
+    "minimum_sources": 8,
+    "minimum_domains": 4,
+    "required_categories": [
+      "models",
+      "apps",
+      "open_source",
+      "research"
+    ],
+    "no_go_minimum_sources": 12,
+    "no_go_minimum_domains": 6,
+    "rule": "Original event dates, availability and primary claims; never dateModified/search snippet freshness. Previously published announcements are excluded. Incomplete coverage is DISCOVERY_BLOCKED; unavailable models are MODEL_BLOCKED. PROCEED continues production."
+  },
+  "creative": {
+    "images": "Local ComfyUI only; render exact typography separately",
+    "prohibited": [
+      "Tech for Everyday/System Design watermark",
+      "generic headers or provider branding",
+      "progress dots",
+      "scene/page counters",
+      "repeated ILLUSTRATIVE stamps",
+      "drafting notes and placeholders",
+      "invented performance claims or authentic-product captures"
+    ],
+    "motion": "Narration-driven changing causal states; no static poster stretched to runtime or arbitrary background motion",
+    "cover": "Dedicated thumbnail; compare genuinely different concepts and actual phone/square/3:4/4:5 crop proofs"
+  },
+  "captions": {
+    "canonical": "narration.txt",
+    "timing_only": "Local Whisper ASR",
+    "required": "Burn complete canonical captions into MP4 and inspect opening/middle/ending for changing synchronized words",
+    "reuse_voice_after_visual_repairs": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "enabled": false,
+  "authorized_from": 0,
+  "youtube": {
+    "channel_id": "YOUR_CHANNEL_ID",
+    "visibility": "private",
+    "playlists": {
+      "ai_update": {
+        "id": "YOUR_PLAYLIST_ID",
+        "name": "AI updates"
+      },
+      "architecture_explainer": {
+        "id": "YOUR_SECOND_PLAYLIST_ID",
+        "name": "Explainers"
+      }
+    }
+  },
+  "instagram": {
+    "username": "YOUR_HANDLE",
+    "graph_version": "SET_CURRENT_SUPPORTED_VERSION",
+    "login_mode": "unified"
+  }
+}

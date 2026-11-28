@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compareText} from './text-integrity.mjs';
+const plan={scenes:[{id:'a',texts:['A useful question?','12 ms']},{id:'b',texts:['The answer.']}]};
+const timeline=[{id:'a',from:0,duration:30},{id:'b',from:30,duration:30}];
+const captures=[{frame:0,texts:[{nodeIndex:1,text:'A useful question?'},{nodeIndex:2,text:'12 ms'},{nodeIndex:3,text:'Spoken caption',caption:true}]},{frame:35,texts:[{nodeIndex:1,text:'The answer.'}]}];
+test('exact intended text passes without changing the plan',()=>{const original=JSON.stringify(plan);assert.equal(compareText(plan,timeline,captures).status,'PASS');assert.equal(JSON.stringify(plan),original);});
+test('a missing planned label fails',()=>{const c=structuredClone(captures);c[0].texts.splice(1,1);assert.equal(compareText(plan,timeline,c).status,'REVISE');});
+test('an extra or misspelled word fails',()=>{const c=structuredClone(captures);c[0].texts.push({nodeIndex:4,text:'Invented claim'});assert.equal(compareText(plan,timeline,c).unexpected.length,1);});
+test('12 must not match 120',()=>{const c=structuredClone(captures);c[0].texts[1].text='120 ms';const r=compareText(plan,timeline,c);assert.equal(r.status,'REVISE');assert.equal(r.missing[0].text,'12 ms');});
+test('intended wording in the wrong scene does not pass',()=>{const c=structuredClone(captures);c[0].texts[0].text='The answer.';assert.equal(compareText(plan,timeline,c).status,'REVISE');});
+test('phrase split across actual DOM nodes is recognized',()=>{const c=structuredClone(captures);c[0].texts.splice(0,1,{nodeIndex:5,text:'A useful'},{nodeIndex:6,text:'question?'});assert.equal(compareText(plan,timeline,c).status,'PASS');});
+test('wrapped DOM rectangles do not duplicate semantic text',()=>{const c=structuredClone(captures);c[0].texts.splice(1,0,c[0].texts[0]);assert.equal(compareText(plan,timeline,c).status,'PASS');});
+test('missing scene captures cannot pass',()=>{assert.equal(compareText(plan,timeline,captures.slice(0,1)).status,'REVISE');});
+test('mismatched scene identities are rejected',()=>{assert.throws(()=>compareText(plan,[{...timeline[0],id:'wrong'},timeline[1]],captures));});
