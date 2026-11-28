@@ -1,5 +1,7 @@
 # Tech for Everyday · ReelStudio
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Status: experimental](https://img.shields.io/badge/Status-experimental-orange.svg)
+
 An AI-assisted studio for evidence-first vertical tech explainers and news reels. A local controller coordinates research, writing, art direction, narration, Remotion rendering and independent review through a configurable FreeLLM router.
 
 **Status:** developer toolkit extracted from a local production setup. Offline tests cover controller and release safeguards; a fresh installation still needs provider, browser, media and optional publisher integration checks. This is not a one-key hosted service.
@@ -14,6 +16,26 @@ An AI-assisted studio for evidence-first vertical tech explainers and news reels
 - Optional official YouTube/Instagram publisher with duplicate-upload guards.
 - No automatic paid model fallback; actual provider usage and failures are recorded.
 
+## Start-to-finish workflow
+
+![Complete production workflow](docs/images/workflow.png)
+
+![System components and output artifacts](docs/images/architecture.png)
+
+Read the [complete workflow walkthrough](docs/WORKFLOW.md) for every stage, review gate, output and failure path. Editable [Mermaid source](docs/workflow.mmd) and SVG versions are included; these are architecture diagrams, not screenshots or evidence of a completed production run.
+
+## Documentation
+
+| Guide | What you will find |
+| --- | --- |
+| [Setup](docs/SETUP.md) | Dependencies, private configuration and external integrations |
+| [Workflow](docs/WORKFLOW.md) | Input-to-output sequence, failure paths and diagrams |
+| [Agent roles](docs/AGENTS.md) | Responsibilities, tools and handoffs |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Common setup failures and next steps |
+| [Review and validation](docs/QUALITY_REVIEW.md) | What was checked and what still needs live validation |
+| [Security](SECURITY.md) | Secret handling and private runtime state |
+| [Contributing](CONTRIBUTING.md) | Development and offline checks |
+
 ## Quick start
 
 Linux, Python 3.10+, Node.js/npm, FFmpeg/ffprobe, Chromium and Bubblewrap are required for the full tech workflow. Model and voice accounts are configured separately.
@@ -22,7 +44,7 @@ Linux, Python 3.10+, Node.js/npm, FFmpeg/ffprobe, Chromium and Bubblewrap are re
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
-npm install
+npm ci
 python reel-tools/doctor.py
 python -m unittest discover -s reel-tools/controller -p 'test_*.py'
 python -m unittest discover -s reel-tools/publishing -p 'test_*.py'

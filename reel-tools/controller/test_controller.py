@@ -450,4 +450,18 @@ class PlannerProtocolTests(unittest.TestCase):
  def test_nested_action_override_rejected(self):
   with self.assertRaises(ValueError):controller.planner_reply({'content':'{"action":"read","params":{"action":"publish"}}'})
 
+
+class PublicCheckoutTests(unittest.TestCase):
+ def test_fixture_initializes_empty_checkout_without_publication(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory)/'checkout';root.mkdir()
+   with patch.object(controller,'ROOT',root),patch.object(controller,'STATE_ROOT',Path(directory)/'private-state'):
+    state=controller.init(preview=True,fixture=True)
+   project=Path(state['project'])
+   self.assertTrue(project.is_relative_to(root/'reels'))
+   self.assertTrue((project/'fixture.json').is_file())
+   request=json.loads((project/'publish-request.json').read_text())
+   self.assertIs(request['publish'],False)
+   self.assertIs(request['preview'],True)
+
 if __name__=='__main__':unittest.main()

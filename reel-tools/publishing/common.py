@@ -148,6 +148,6 @@ def opt_in_new_project(project, content_type):
     path=Path(project)/'publish-request.json'
     if not path.exists():
         save(path, {'publish':True,'preview':False,'created_at':time.time(),
-            'content_type':content_type,'authorization':'Standing user instruction, 2026-11-22',
+            'content_type':content_type,'authorization':'Explicit operator authorization in private publisher configuration',
             'made_for_kids':False,'contains_synthetic_media':True,
             'disclosure_basis':'Conservative disclosure for synthetic configured voice narration; release QA must verify actual assets'})

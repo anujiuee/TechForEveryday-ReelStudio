@@ -86,11 +86,13 @@ def main():
             if not verdict['approved']:raise RuntimeError('Local review requires repair: '+'; '.join(map(str,verdict['issues'])))
             plan=json.loads((project/'plan.json').read_text())
             (project/'public').mkdir(exist_ok=True);(project/'src').mkdir(exist_ok=True)
-            if not (project/'node_modules').exists():(project/'node_modules').symlink_to(ROOT/'local-reel-studio/node_modules',target_is_directory=True)
+            if not (project/'node_modules').exists():(project/'node_modules').symlink_to(ROOT/'node_modules',target_is_directory=True)
             if not (project/'src/index.tsx').exists():shutil.copyfile(ROOT/'reel-tools/fast/renderer.tsx',project/'src/index.tsx')
-            for src,dst in [(ROOT/'reels/2026-11-21_next_meta-ml-templates/local-animation-v2/public/BarlowCondensed-ExtraBold.ttf','display.ttf'),(ROOT/'local-reel-studio/public/NotoSans-Bold.ttf','body.ttf')]:shutil.copyfile(src,project/'public'/dst)
-            for license_name in ['BarlowCondensed-OFL.txt','NotoSans-LICENSE.txt']:
-                shutil.copyfile(ROOT/'local-reel-studio/public'/license_name,project/'public'/license_name)
+            fonts=ROOT/'assets/fonts'
+            for filename in ['display.ttf','body.ttf','LICENSE.txt']:
+                source=fonts/filename
+                if not source.is_file():raise RuntimeError('FONT_SETUP_REQUIRED: supply assets/fonts/'+filename+' using fonts you may redistribute')
+                shutil.copyfile(source,project/'public'/filename)
             narration='\n\n'.join(s['narration'] for s in plan['scenes'])+'\n'
             if (project/'narration.txt').exists() and (project/'narration.txt').read_text()!=narration:
                 raise RuntimeError('Narration text differs from plan. Preserve it and synchronize the revision before generating voice.')
@@ -103,7 +105,7 @@ def main():
                 m=json.loads(meta.read_text());m['script_sha256']=fingerprint;save(meta,m)
             if not (project/'asr.json').exists():
                 run(project,'wav',['ffmpeg','-y','-v','error','-i',audio,'-ar','16000','-ac','1',project/'public/narration.wav'])
-                phase('local_captions',lambda:run(project,'asr',[NODE,ROOT/'local-reel-studio/engine/media.mjs','transcribe',project]))
+                phase('local_captions',lambda:run(project,'asr',[runtime_path('REEL_ASR_PYTHON'),ROOT/'reel-tools/fast/asr.py',project]))
             timeline=phase('align',lambda:align(project,plan));save(project/'src/story.json',{'plan':plan,'timeline':timeline})
             save(project/'storyboard.json',{'scenes':[{'heading':s['heading'],'motion':s['motion'],'start_seconds':t['start']/30,'duration_seconds':t['frames']/30} for s,t in zip(plan['scenes'],timeline['scenes'])]})
         if a.stage in ['prepare','pilot']:

@@ -1,0 +1,74 @@
+{
+  "topic": "Cache stampede and request coalescing",
+  "content_type": "architecture_explainer",
+  "title": "One expired key. A flood of work.",
+  "cover": [
+    "ONE KEY EXPIRES.",
+    "WHY THE FLOOD?"
+  ],
+  "theme": "signal",
+  "language": "English",
+  "target_seconds": [
+    60,
+    75
+  ],
+  "scenes": [
+    {
+      "motion": "hook",
+      "heading_hint": "Why does one expiry hurt?",
+      "facts": "A popular shared cache entry expires. Many concurrent misses can trigger duplicate database fetches. This is an illustrative backend cache, not browser or CDN copies."
+    },
+    {
+      "motion": "hit",
+      "heading_hint": "A normal cache hit",
+      "facts": "A request gets an existing cached value without fetching that value from the database."
+    },
+    {
+      "motion": "expiry",
+      "heading_hint": "The entry expires",
+      "facts": "An expiry makes the shared value unavailable. The next request needs a fresh value."
+    },
+    {
+      "motion": "burst",
+      "heading_hint": "One key. Many misses.",
+      "facts": "Several concurrent requests miss the same key before a refresh completes, duplicating database work."
+    },
+    {
+      "motion": "pressure",
+      "heading_hint": "The database queues up",
+      "facts": "Duplicate work consumes finite database capacity. This can increase latency or overload the service."
+    },
+    {
+      "motion": "coalesce",
+      "heading_hint": "One refresh per key",
+      "facts": "With request coalescing, one in-flight fetch handles a key. Concurrent callers share its result. A process-local singleflight group only coalesces within that process."
+    },
+    {
+      "motion": "scope",
+      "heading_hint": "Application coordination",
+      "facts": "Request coalescing is application logic. A process-local group does not coordinate all application replicas. Redis does not automatically coalesce database fetches."
+    },
+    {
+      "motion": "fanout",
+      "heading_hint": "Share the fresh result",
+      "facts": "After the one fetch finishes, publish the fresh value to the cache and deliver the result to waiting callers. Multiple application instances require coordination if they must also share one refresh."
+    },
+    {
+      "motion": "tradeoff",
+      "heading_hint": "Waiting needs a deadline",
+      "facts": "Waiting callers inherit refresh latency. Bound waits, handle failed fetches, and release in-flight state so future calls can retry. Coalescing is useful but not a complete outage-prevention guarantee."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pkg.go.dev/golang.org/x/sync/singleflight",
+      "claim": "Same-key in-flight work suppression and shared results."
+    },
+    {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/redis-py/",
+      "claim": "Cache stampedes and explicit application-coordinated protection."
+    }
+  ],
+  "production": "Illustrative app/cache/database architecture. No company-specific internals or measured performance claims.",
+  "renderer_recipe": "cache-stampede-v1"
+}

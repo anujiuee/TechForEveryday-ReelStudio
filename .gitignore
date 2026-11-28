@@ -36,3 +36,9 @@ __pycache__/
 *.pt
 presenter/
 assets/
+
+# Python packaging and tooling
+*.egg-info/
+build/
+dist/
+.pytest_cache/

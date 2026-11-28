@@ -1,0 +1,18 @@
+flowchart TD
+    A[Operator brief and private setup] --> B[Fresh source discovery]
+    B --> C[Primary evidence and topic selection]
+    C --> D[Script / art direction / storyboard / canonical text]
+    D --> E{Independent script review}
+    E -->|Revise| D
+    E -->|Pass| F[ElevenLabs voice and Whisper timing]
+    F --> G[Remotion rendering in Bubblewrap]
+    G --> H{Independent media and cover QA}
+    H -->|Repair visuals; reuse matching voice| G
+    H -->|Pass| I{Explicit publication authorization?}
+    I -->|Yes; publisher configured| J[Official upload and processing checks]
+    J --> K[Observed public player / grid review]
+    K --> L[Final editable package and receipts]
+    I -->|No| M[Local review package; no upload]
+    B -->|Evidence / model unavailable| N[Checkpoint with recorded blocker]
+    E -->|No valid reviewer| N
+    H -->|Unresolved hard gate| N

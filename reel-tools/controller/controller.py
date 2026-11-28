@@ -66,7 +66,7 @@ def planner_context(s,ops):
 def init(preview=True,fixture=False,brief=None):
  STATE_ROOT.mkdir(parents=True,exist_ok=True,mode=0o700)
  identifier=uuid.uuid4().hex;now=time.time();ist=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5,minutes=30)))
- project=ROOT/'reels'/(ist.strftime('%Y-%m-%d_')+('controller-test-' if preview else 'ai-news-free-')+ist.strftime('%H%M%S')+'-'+identifier[:6]);project.mkdir()
+ project=ROOT/'reels'/(ist.strftime('%Y-%m-%d_')+('controller-test-' if preview else 'ai-news-free-')+ist.strftime('%H%M%S')+'-'+identifier[:6]);project.mkdir(parents=True)
  for folder in ['src','public','evidence']: (project/folder).mkdir()
  (project/'node_modules').symlink_to(RUNTIME,target_is_directory=True)
  fonts=project/'public/fonts';fonts.mkdir()
@@ -76,7 +76,7 @@ def init(preview=True,fixture=False,brief=None):
  license_path=Path('/usr/share/doc/fonts-dejavu-core/copyright')
  if license_path.exists():__import__('shutil').copyfile(license_path,project/'evidence/font-license.txt')
  atomic(project/'project.json',{'fps':30,'durationInFrames':1200,'audio':'','autoDuration':False})
- atomic(project/'publish-request.json',{'publish':False,'preview':preview,'created_at':now,'content_type':'ai_update','authorization':'Standing user instruction2026-11-22','made_for_kids':False,'contains_synthetic_media':True})
+ atomic(project/'publish-request.json',{'publish':False,'preview':preview,'created_at':now,'content_type':'ai_update','authorization':'No inherited authorization; explicit operator instruction required','made_for_kids':False,'contains_synthetic_media':True})
  if fixture:atomic(project/'fixture.json',{'value':220})
  default='Produce one complete AI-news reel using current project rules, fresh verified original sources in the exact preceding24h, general tech-curious audience, truthful curiosity and useful causal payoff. Continue from discovery through actual assets, independent QA and authorized public publication. No routine user approvals or OpenAI supervision. Assets and honest final receipt required.'
  s={'id':identifier,'project':str(project),'status':'new','phase':'preflight','step':0,'preview':preview,'fixture':fixture,'created_at':now,'updated_at':now,'window':{'start':datetime.datetime.fromtimestamp(now-86400,datetime.timezone.utc).isoformat(),'end':datetime.datetime.fromtimestamp(now,datetime.timezone.utc).isoformat()},'brief':brief or ('Unpublished failure/repair/resume fixture; no reel or spending.' if fixture else default),'authors':{},'reviews':{},'tools':{},'notes':'','last_result':None,'failures':0}
