@@ -26,4 +26,4 @@ No paid speech, live model generation, full production render, GPU inference or 
 
 ## First-run checks
 
-Editable Python package installation succeeded for both repositories. The legacy recipe creator and unpublished controller fixture initialization were smoke-tested without invoking model generation, voice or uploads. Fixed missing parent creation, unavailable timezone alias dependency, and misleading historical authorization wording. Existing checks passed: 133 controller, 17 publisher, 8 news freshness and 9 text-integrity tests.
+Editable Python package installation succeeded for both repositories. The legacy recipe creator and unpublished controller fixture initialization were smoke-tested without invoking model generation, voice or uploads. Fixed missing parent creation, unavailable timezone alias dependency, and misleading historical authorization wording. Existing checks passed: 133 controller, 17 publisher and 9 text-integrity tests.

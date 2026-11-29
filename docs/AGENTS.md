@@ -4,16 +4,15 @@ The roles are prompt/contract responsibilities. The detached Python controller d
 
 ```mermaid
 flowchart TD
-  A[Operator brief] --> B[Producer / bounded planner]
-  B --> C[Scout and fact checker]
-  C --> D[Explainer and scriptwriter]
-  D --> E[Art director / storyboard / packaging]
-  E --> F[Independent script review]
-  F --> G[Voice and timed canonical captions]
-  G --> H[Bounded component generation and rendering]
-  H --> I[Independent media and cover QA]
-  I --> J[Reviewable package]
-  J --> K[Optional explicitly authorized publisher]
+  A["Operator brief and bounded planning"] --> B["Scout and fact checker collect primary evidence"]
+  B --> C["Independent discovery approval"]
+  C --> D["Explainer, scriptwriter and art director develop the reel"]
+  D --> E["Independent script review and voice rights preflight"]
+  E --> F["Voice, timed captions and editable scenes"]
+  F --> G["Independent media, cover and copy review"]
+  G --> H["Local review assets"]
+  H -->|Explicit authorization| I["Publisher and platform reviewer"]
+  I --> J["Production archive and final receipt"]
 ```
 
 | Role | Responsibility | Handoff |

@@ -13,49 +13,59 @@ The operator supplies a brief, audience/language, duration, authorized sources a
 | Brief and run setup | `controller.py`, policy | Job ID, durable state and research window |
 | Discovery and selection | `discovery_tools.py`, scout, fact checker | Actual retrieval receipts, `discovery.json`, `brief.json`, `sources.md` |
 | Creative planning | Scriptwriter, art director, packager | `narration.txt`, `script.md`, `visual_direction.md`, `packaging.json`, `storyboard.json`, `on_screen_text.json` |
-| Independent script gate | `quality.py`, reviewer route | Signed review bound to current artifact/policy hashes |
+| Pre-voice gates | `quality.py`, reviewer route, rights preflight | Reviewed roughs and pilot, signed script review and voice rights evidence |
 | Voice and timing | `elevenlabs.py`, `asr.py`, `align.py` | Matching narration audio, canonical captions and measured timeline |
 | Scene implementation | Bounded generation, `operations.py` | Editable TSX and local ComfyUI art; sandboxed Remotion renders |
-| Inspection and review | Decode, DOM/text checks, independent AV/cover review | Master hash, actual detections, crop proofs and review receipts |
-| Optional release | `publishing/`, explicit operator authorization | Upload receipt, processing state, cover acceptance and platform observations |
-| Final delivery | `delivery.py`, contract validation | Complete editable project, master, thumbnail, copy, provenance and evidence |
+| Inspection and review | Decode, DOM/text and bounds checks, independent AV, cover and final-copy reviews | Master hash, actual detections, crop proofs and review receipts |
+| Authorized release | `publish`, `wait_publication` | Existing upload jobs, public URLs, copy readbacks and YouTube processing and cover acceptance |
+| Platform verification | `verify_platforms`, independent platform review | Observed player and grid evidence tied to the released assets |
+| Production delivery | `package`, `finish` | Editable project archive with master, cover, copy, provenance and verified platform outcomes |
 
 ## Branches, retries and final outputs
 
-A fixture is an unpublished rehearsal: it cannot authorize voice or uploads, though running its planner can call the configured router. Preview and production jobs have different permissions. Model failure, incomplete research and an actual completed no-go decision are separate results.
+A fixture is an unpublished rehearsal: it cannot authorize voice or uploads, though running its planner can call the configured router. Preview and production jobs have different permissions. The controller records a blocker for an unavailable dependency or unresolved gate. The discovery validator requires adequate reviewed research to record `NO_GO`.
 
 Failed checks stop progress or trigger bounded repairs. Independent reviewers cannot approve their own creative output. Changed files invalidate their previous approval; matching voice can be reused for visual-only repairs. Checkpoints preserve the same job so retries do not become duplicate uploads.
 
-For an authorized production release, the controller follows upload, processing and actual platform verification before final completion/package validation. A local review package is useful without authorizing publication, but it is not a completed production publication. The image groups package/release for readability; the detailed diagram below shows this boundary.
+The master, cover, copy and local review evidence are available in the project directory before release. Pause with those files when no release is authorized. For a production run, the controller’s final archive and completion status require both platform results, the player and grid observations, and a passing independent platform review.
+
+Keep upload acceptance, processing, cover acceptance and visible playback as separate checks. Resume the existing job when processing is pending. The production manifest reports human listening and physical-phone playback as unassessed. Record any separate human checks alongside the release evidence.
 
 ## Editable flow diagram
 
 ```mermaid
 flowchart TD
-    A[Operator brief and private setup] --> B[Fresh source discovery]
-    B --> C[Primary evidence and topic selection]
-    C --> D[Script / art direction / storyboard / canonical text]
-    D --> E{Independent script review}
-    E -->|Revise| D
-    E -->|Pass| F[ElevenLabs voice and Whisper timing]
-    F --> G[Remotion rendering in Bubblewrap]
-    G --> H{Independent media and cover QA}
-    H -->|Repair visuals; reuse matching voice| G
-    H -->|Pass| I{Explicit publication authorization?}
-    I -->|Yes; publisher configured| J[Official upload and processing checks]
-    J --> K[Observed public player / grid review]
-    K --> L[Final editable package and receipts]
-    I -->|No| M[Local review package; no upload]
-    B -->|Evidence / model unavailable| N[Checkpoint with recorded blocker]
-    E -->|No valid reviewer| N
-    H -->|Unresolved hard gate| N
+    A["Initialize job with brief and private setup"] --> MODE{"Job mode"}
+    MODE -->|Fixture| F["Run the fixture check, repair and recheck"]
+    F --> FP["Unpublished preview completion"]
+    MODE -->|Production| B["Scan, search and retrieve primary sources"]
+    B --> C{"Independent discovery decision"}
+    C -->|Verified NO_GO| NG["Record no eligible topic after adequate research"]
+    C -->|Evidence or reviewer blocked| X["Save the blocker and current job state"]
+    C -->|PROCEED| D["Write script, storyboard, cover concept and exact screen text"]
+    D --> E{"Roughs, pilot, script review and voice rights pass?"}
+    E -->|Repair| D
+    E -->|Pass| G["Reuse or generate ElevenLabs narration and align canonical captions"]
+    G --> H["Render master and cover in the sandbox"]
+    H --> I{"Media, cover and final copy pass independent review?"}
+    I -->|Repair visuals; retain matching voice| H
+    I -->|Unresolved finding| X
+    I -->|Pass| J{"Exact release assets explicitly authorized?"}
+    J -->|Pause| L["Retain local assets and receipts for review"]
+    J -->|Yes| K["Enqueue official uploads and wait for processing"]
+    K -->|Pending| P["Resume existing publisher jobs"]
+    P --> K
+    K -->|Readbacks complete| M["Inspect actual players and grids, then review observations"]
+    M -->|Issue| X
+    M -->|Pass| N["Package the editable project, evidence and platform results"]
+    N --> O["Finish production job"]
 ```
 
 ## Architecture image and regeneration
 
 ![Architecture and artifacts](images/architecture.png)
 
-Editable originals: [workflow SVG](images/workflow.svg), [architecture SVG](images/architecture.svg), and [Mermaid](workflow.mmd). Run `python scripts/render_diagrams.py` from the checkout to regenerate the two PNG/SVG pairs with Pillow. Keep the source, images and documentation consistent when changing the pipeline.
+Open the [workflow SVG](images/workflow.svg), [architecture SVG](images/architecture.svg) or [Mermaid source](workflow.mmd) for editable versions. Run `python scripts/render_diagrams.py` to regenerate the PNG/SVG pairs with Pillow after changing the diagram labels.
 
 ## Legacy recipe workflow
 

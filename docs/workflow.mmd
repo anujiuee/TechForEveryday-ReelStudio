@@ -1,18 +1,25 @@
 flowchart TD
-    A[Operator brief and private setup] --> B[Fresh source discovery]
-    B --> C[Primary evidence and topic selection]
-    C --> D[Script / art direction / storyboard / canonical text]
-    D --> E{Independent script review}
-    E -->|Revise| D
-    E -->|Pass| F[ElevenLabs voice and Whisper timing]
-    F --> G[Remotion rendering in Bubblewrap]
-    G --> H{Independent media and cover QA}
-    H -->|Repair visuals; reuse matching voice| G
-    H -->|Pass| I{Explicit publication authorization?}
-    I -->|Yes; publisher configured| J[Official upload and processing checks]
-    J --> K[Observed public player / grid review]
-    K --> L[Final editable package and receipts]
-    I -->|No| M[Local review package; no upload]
-    B -->|Evidence / model unavailable| N[Checkpoint with recorded blocker]
-    E -->|No valid reviewer| N
-    H -->|Unresolved hard gate| N
+    A["Initialize job with brief and private setup"] --> MODE{"Job mode"}
+    MODE -->|Fixture| F["Run the fixture check, repair and recheck"]
+    F --> FP["Unpublished preview completion"]
+    MODE -->|Production| B["Scan, search and retrieve primary sources"]
+    B --> C{"Independent discovery decision"}
+    C -->|Verified NO_GO| NG["Record no eligible topic after adequate research"]
+    C -->|Evidence or reviewer blocked| X["Save the blocker and current job state"]
+    C -->|PROCEED| D["Write script, storyboard, cover concept and exact screen text"]
+    D --> E{"Roughs, pilot, script review and voice rights pass?"}
+    E -->|Repair| D
+    E -->|Pass| G["Reuse or generate ElevenLabs narration and align canonical captions"]
+    G --> H["Render master and cover in the sandbox"]
+    H --> I{"Media, cover and final copy pass independent review?"}
+    I -->|Repair visuals; retain matching voice| H
+    I -->|Unresolved finding| X
+    I -->|Pass| J{"Exact release assets explicitly authorized?"}
+    J -->|Pause| L["Retain local assets and receipts for review"]
+    J -->|Yes| K["Enqueue official uploads and wait for processing"]
+    K -->|Pending| P["Resume existing publisher jobs"]
+    P --> K
+    K -->|Readbacks complete| M["Inspect actual players and grids, then review observations"]
+    M -->|Issue| X
+    M -->|Pass| N["Package the editable project, evidence and platform results"]
+    N --> O["Finish production job"]

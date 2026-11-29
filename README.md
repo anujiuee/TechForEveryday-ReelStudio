@@ -29,11 +29,11 @@ Voice credits, local compute, electricity and optional services still contribute
 
 ## Start-to-finish workflow
 
-![Complete production workflow](docs/images/workflow.png)
+![Twelve-step production workflow from source discovery to archived delivery](docs/images/workflow.png)
 
-![System components and output artifacts](docs/images/architecture.png)
+![Inputs, controller, media tools and delivery architecture](docs/images/architecture.png)
 
-Read the [complete workflow walkthrough](docs/WORKFLOW.md) for every stage, review gate, output and failure path. Editable [Mermaid source](docs/workflow.mmd) and SVG versions are included; these are architecture diagrams, not screenshots or evidence of a completed production run.
+Read the [complete workflow walkthrough](docs/WORKFLOW.md) for every stage, review gate, output and failure path. The guide includes editable [Mermaid source](docs/workflow.mmd) and SVG diagrams.
 
 ## Documentation
 
@@ -70,7 +70,7 @@ python reel-tools/controller/controller.py run JOB_ID --max-steps 1
 python reel-tools/controller/controller.py status JOB_ID
 ```
 
-The fixture can call your router. It is excluded from voice spending and uploads. Replace `JOB_ID` with the returned identifier. After configuring and validating the full toolchain, `launch --production` starts the detached supervisor; `status JOB_ID` and `resume JOB_ID` inspect/resume the same job. Production may spend voice credits. Set up publishing only if you intend to publish and have explicitly authorized it.
+The fixture can call your router. It is excluded from voice spending and uploads. Replace `JOB_ID` with the returned identifier. After configuring and validating the full toolchain, `launch --production` starts the detached supervisor; `status JOB_ID` and `resume JOB_ID` inspect/resume the same job. Production may spend voice credits. Local assets are available for review before upload. Production archive and completion require authorized release and verified platform results. Set up publishing only for an authorized release.
 
 ## Configure your own installation
 
